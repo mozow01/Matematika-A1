@@ -14,3 +14,4 @@ Előadások
    08_folytonossag_kompaktsag_derivalhatosag
    09_derivalas_alkalmazasai_fuggvenyvizsgalat
    10_derivaltfuggveny_tulajdonsagai
+   12_inverzfuggveny_tetel
