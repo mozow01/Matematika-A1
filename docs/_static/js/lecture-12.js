@@ -393,6 +393,82 @@
     label(svg, (right.left + right.right) / 2, 28, "Si(x)=∫₀ˣ s(t)dt", "middle", C.ink, 13);
   }
 
+  function drawNewtonLeibniz(container) {
+    const svg = container.querySelector("svg");
+    clear(svg);
+    const box = { left: 58, right: 790, top: 28, bottom: 305 };
+    const F = x => .09 * x * x + .22 * x + .35;
+    const dF = x => .18 * x + .22;
+    const division = [0, 1.35, 2.8, 4.35, 6];
+    const subscripts = ["₀", "₁", "₂", "₃", "₄"];
+    const { px, py } = axes(
+      svg,
+      box,
+      0,
+      6,
+      0,
+      5.3,
+      division.map((value, i) => ({ value, text: "x" + subscripts[i] })),
+      [1, 2, 3, 4, 5]
+    );
+
+    division.forEach(x => {
+      line(svg, px(x), py(0), px(x), py(F(x)), C.axis, .8, "3 4");
+      circle(svg, px(x), py(F(x)), 2.9, C.blue);
+    });
+
+    for (let i = 0; i < division.length - 1; i += 1) {
+      const left = division[i];
+      const right = division[i + 1];
+      const eta = (left + right) / 2;
+      const half = Math.min(.38, .25 * (right - left));
+      const slope = dF(eta);
+
+      line(svg, px(left), py(F(left)), px(right), py(F(right)), C.blue, 1.15);
+      line(
+        svg,
+        px(eta - half),
+        py(F(eta) - slope * half),
+        px(eta + half),
+        py(F(eta) + slope * half),
+        C.sand,
+        1.45
+      );
+      circle(svg, px(eta), py(F(eta)), 3.5, C.plum);
+      label(
+        svg,
+        px(eta),
+        py(F(eta)) + (i % 2 ? 24 : -13),
+        "η(I" + subscripts[i + 1] + ")",
+        "middle",
+        C.plum,
+        10
+      );
+      label(
+        svg,
+        (px(left) + px(right)) / 2,
+        box.bottom + 37,
+        "I" + subscripts[i + 1],
+        "middle",
+        C.muted,
+        10
+      );
+    }
+
+    path(svg, sample(F, 0, 6, 420, px, py), C.ink, 1.7);
+    label(svg, box.right - 5, py(F(5.85)) - 10, "F", "end", C.ink, 13);
+    label(
+      svg,
+      (box.left + box.right) / 2,
+      374,
+      "f(η(Iᵢ))·|Iᵢ| = F(xᵢ) − F(xᵢ₋₁)",
+      "middle",
+      C.ink,
+      12
+    );
+  }
+
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-l12-riemann]").forEach(drawRiemann);
     document.querySelectorAll("[data-l12-integral-properties]").forEach(drawIntegralProperties);
@@ -400,5 +476,6 @@
     document.querySelectorAll("[data-l12-ftc]").forEach(drawFTC);
     document.querySelectorAll("[data-l12-integral-lipschitz]").forEach(drawIntegralLipschitz);
     document.querySelectorAll("[data-l12-sine-integral]").forEach(drawSineIntegral);
+    document.querySelectorAll("[data-l12-newton-leibniz]").forEach(drawNewtonLeibniz);
   });
 })();
