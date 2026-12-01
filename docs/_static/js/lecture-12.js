@@ -460,6 +460,113 @@
   }
 
 
+  function drawImproper(container) {
+    const svg = container.querySelector("svg");
+    const epsilonInput = container.querySelector("[data-l12-improper-epsilon]");
+    const epsilonOutput = container.querySelector("[data-l12-improper-epsilon-value]");
+    const rInput = container.querySelector("[data-l12-improper-r]");
+    const rOutput = container.querySelector("[data-l12-improper-r-value]");
+    const readout = container.querySelector("[data-l12-improper-readout]");
+    const left = { left: 58, right: 382, top: 38, bottom: 286 };
+    const right = { left: 452, right: 785, top: 38, bottom: 286 };
+
+    function redraw() {
+      clear(svg);
+      const epsilon = Number(epsilonInput.value);
+      const r = Number(rInput.value);
+      epsilonOutput.value = epsilon.toFixed(2).replace(".", ",");
+      epsilonOutput.textContent = epsilonOutput.value;
+      rOutput.value = r.toFixed(1).replace(".", ",");
+      rOutput.textContent = rOutput.value;
+
+      const leftMap = axes(
+        svg,
+        left,
+        0,
+        1,
+        0,
+        10,
+        [
+          { value: 0, text: "0" },
+          { value: epsilon, text: "ε" },
+          { value: 1, text: "1" }
+        ],
+        [5, 10]
+      );
+      polygon(
+        svg,
+        areaPoints(x => 1 / x, epsilon, 1, 180, leftMap.px, leftMap.py),
+        C.palePlum,
+        .95
+      );
+      path(
+        svg,
+        sample(x => 1 / x, epsilon, 1, 240, leftMap.px, leftMap.py),
+        C.plum,
+        1.65
+      );
+      line(
+        svg,
+        leftMap.px(epsilon),
+        left.top,
+        leftMap.px(epsilon),
+        left.bottom,
+        C.plum,
+        .9,
+        "4 4"
+      );
+      label(svg, (left.left + left.right) / 2, 22, "∫ε¹ 1/x dx = −ln ε", "middle", C.ink, 12);
+
+      const rightMap = axes(
+        svg,
+        right,
+        0,
+        8,
+        0,
+        1.1,
+        [
+          { value: 0, text: "0" },
+          { value: r, text: "R" },
+          { value: 8, text: "8" }
+        ],
+        [0.5, 1]
+      );
+      polygon(
+        svg,
+        areaPoints(x => Math.exp(-x), 0, r, 180, rightMap.px, rightMap.py),
+        C.paleSage,
+        .95
+      );
+      path(
+        svg,
+        sample(x => Math.exp(-x), 0, 8, 320, rightMap.px, rightMap.py),
+        C.sage,
+        1.65
+      );
+      line(
+        svg,
+        rightMap.px(r),
+        right.top,
+        rightMap.px(r),
+        right.bottom,
+        C.sage,
+        .9,
+        "4 4"
+      );
+      label(svg, (right.left + right.right) / 2, 22, "∫₀ᴿ e⁻ˣ dx = 1−e⁻ᴿ", "middle", C.ink, 12);
+
+      const reciprocalArea = -Math.log(epsilon);
+      const exponentialArea = 1 - Math.exp(-r);
+      readout.textContent =
+        "−ln ε = " + reciprocalArea.toFixed(3).replace(".", ",") +
+        "  ·  1−e⁻ᴿ = " + exponentialArea.toFixed(3).replace(".", ",");
+    }
+
+    epsilonInput.addEventListener("input", redraw);
+    rInput.addEventListener("input", redraw);
+    redraw();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-l12-riemann]").forEach(drawRiemann);
     document.querySelectorAll("[data-l12-integral-properties]").forEach(drawIntegralProperties);
@@ -468,5 +575,6 @@
     document.querySelectorAll("[data-l12-integral-lipschitz]").forEach(drawIntegralLipschitz);
     document.querySelectorAll("[data-l12-sine-integral]").forEach(drawSineIntegral);
     document.querySelectorAll("[data-l12-newton-leibniz]").forEach(drawNewtonLeibniz);
+    document.querySelectorAll("[data-l12-improper]").forEach(drawImproper);
   });
 })();

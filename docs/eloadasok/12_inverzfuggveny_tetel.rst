@@ -1006,3 +1006,121 @@ Mivel ez minden :math:`\varepsilon>0` esetén igaz,
      <svg viewBox="0 0 820 390" role="img" aria-label="A Lagrange-tétellel kiválasztott mintapontok és a teleszkopikus Newton–Leibniz-összeg"></svg>
      <figcaption>Minden [xᵢ₋₁,xᵢ] részintervallumon a Lagrange-tétel olyan ηᵢ pontot ad, ahol az érintő meredeksége megegyezik a végpontokat összekötő húr meredekségével. Ezért a Riemann-összeg tagjai rendre F(xᵢ)−F(xᵢ₋₁), amelyek teleszkopikusan F(b)−F(a)-ra egyszerűsödnek.</figcaption>
    </figure>
+
+Improprius integrálok
+---------------------
+
+Az eddigi Riemann-integrál véges, zárt intervallumon értelmezett
+korlátos függvényekre vonatkozott. Az improprius integrálban az
+intervallum egyik végpontja lehet végtelen, vagy a függvény válhat
+korlátlanná valamelyik végpont közelében.
+
+.. admonition:: Definíció — lokális Riemann-integrálhatóság
+
+   Legyen :math:`J\subseteq\mathbb R` intervallum. Az
+   :math:`f:J\to\mathbb R` függvény **lokálisan
+   Riemann-integrálható** a :math:`J` intervallumon, ha minden
+   :math:`[\alpha,\beta]\subseteq J` kompakt részintervallumon
+
+   .. math::
+
+      f|_{[\alpha,\beta]}\in\mathrm R[\alpha,\beta].
+
+   Ezt az :math:`f\in\mathrm R_{\mathrm{loc}}(J)` jelöléssel
+   írjuk.
+
+Vagyis lokálisan mindig létezik a szokásos Riemann-integrál;
+probléma csak akkor keletkezhet, amikor a részintervallum valamelyik
+kritikus végpont felé tart.
+
+.. admonition:: Definíció — improprius integrál
+
+   Legyen :math:`-\infty\leq a<b\leq+\infty`,
+   :math:`f\in\mathrm R_{\mathrm{loc}}((a,b))`, és válasszunk
+   egy :math:`c\in(a,b)` pontot. Ha mindkét határérték létezik
+   és véges, akkor
+
+   .. math::
+
+      \int_a^b f(x)\,\mathrm dx
+      :=
+      \lim_{u\to a+}\int_u^c f(x)\,\mathrm dx
+      +
+      \lim_{v\to b-}\int_c^v f(x)\,\mathrm dx.
+
+   Ekkor az improprius integrált **konvergensnek** nevezzük.
+   Ha a két határérték közül legalább az egyik nem létezik vagy
+   nem véges, akkor az integrál **divergens**.
+
+Az érték nem függ a közbülső :math:`c` pont megválasztásától,
+mert két különböző közbülső pont között közönséges Riemann-integrál
+áll, és az integrál additív az intervallumokra nézve.
+
+Az :math:`1/x` integrálja :math:`0` és :math:`1` között
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Az :math:`f(x)=1/x` függvény lokálisan Riemann-integrálható a
+:math:`(0,1]` intervallumon. A :math:`0` közelében azonban
+korlátlanná válik. A Newton–Leibniz-formulát minden rögzített
+:math:`\varepsilon\in(0,1)` esetén alkalmazhatjuk:
+
+.. math::
+
+   \int_\varepsilon^1\frac{1}{x}\,\mathrm dx
+   =\bigl[\ln x\bigr]_\varepsilon^1
+   =-\ln\varepsilon.
+
+Mivel
+
+.. math::
+
+   \lim_{\varepsilon\to0+}(-\ln\varepsilon)=+\infty,
+
+ezért
+
+.. math::
+
+   \int_0^1\frac{1}{x}\,\mathrm dx
+
+**divergens**. A :math:`+\infty` itt nem véges integrálérték,
+hanem a divergencia irányát jelöli.
+
+Az :math:`e^{-x}` integrálja a pozitív félegyenesen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Az :math:`g(x)=e^{-x}` függvény minden :math:`[0,R]`
+intervallumon Riemann-integrálható. A Newton–Leibniz-formula szerint
+
+.. math::
+
+   \int_0^R e^{-x}\,\mathrm dx
+   =\bigl[-e^{-x}\bigr]_0^R
+   =1-e^{-R}.
+
+Ezért
+
+.. math::
+
+   \int_0^{+\infty}e^{-x}\,\mathrm dx
+   =\lim_{R\to+\infty}(1-e^{-R})
+   =1,
+
+tehát az improprius integrál **konvergens**.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-improper>
+     <svg viewBox="0 0 820 360" role="img" aria-label="A reciprokfüggvény divergens és az exponenciális függvény konvergens improprius integrálja"></svg>
+     <div class="l12-controls">
+       <label for="l12-improper-epsilon">Bal oldali levágás: ε =
+         <output data-l12-improper-epsilon-value>0,25</output>
+       </label>
+       <input id="l12-improper-epsilon" type="range" min="0.10" max="0.50" step="0.01" value="0.25" data-l12-improper-epsilon>
+       <label for="l12-improper-r">Jobb oldali levágás: R =
+         <output data-l12-improper-r-value>4,0</output>
+       </label>
+       <input id="l12-improper-r" type="range" min="1" max="8" step="0.1" value="4" data-l12-improper-r>
+       <span data-l12-improper-readout></span>
+     </div>
+     <figcaption>A bal oldali terület ε→0+ esetén korlátlanul nő; a jobb oldali terület R→+∞ esetén az 1 értékhez tart.</figcaption>
+   </figure>

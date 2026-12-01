@@ -109,9 +109,9 @@ amelyen a primitív függvényt keressük.
    * - Integrandus
      - Határozatlan integrál
      - Feltétel
-   * - :math:`x^n`
-     - :math:`\displaystyle\frac{x^{n+1}}{n+1}+C`
-     - :math:`n\in\mathbb N_0`
+   * - :math:`x^\alpha`
+     - :math:`\displaystyle\frac{x^{\alpha+1}}{\alpha+1}+C`
+     - :math:`\alpha\in\mathbb R`, :math:`\alpha\neq-1`
    * - :math:`e^x`
      - :math:`e^x+C`
      - :math:`x\in\mathbb R`
