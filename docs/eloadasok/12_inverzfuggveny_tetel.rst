@@ -941,63 +941,57 @@ olyan :math:`\delta>0`, hogy
 
 .. math::
 
-   \eta\in\mathrm{RP}_{\delta}[a,b]
-   \quad\Longrightarrow\quad
-   \left|u-\sigma^f\eta\right|<\varepsilon.
+   \left|u-
+   \sum_{i=1}^{n}f(\eta_i)(x_i-x_{i-1})\right|
+   <\varepsilon
 
-Válasszunk egy :math:`\delta`-nál finomabb felosztást:
+minden olyan Riemann-felosztásra, amelyre
 
 .. math::
 
-   \Phi=\{I_i=[x_{i-1},x_i]\mid i=1,\ldots,n\},
+   a=x_0<x_1<\cdots<x_n=b,
    \qquad
-   \max_{1\leq i\leq n}|I_i|<\delta.
+   \max_{1\leq i\leq n}(x_i-x_{i-1})<\delta,
+   \qquad
+   \eta_i\in[x_{i-1},x_i].
 
 A Lagrange-féle középértéktételt az :math:`F` függvényre
-minden :math:`I_i` intervallumon külön alkalmazva kapunk
+minden :math:`[x_{i-1},x_i]` intervallumon külön alkalmazva kapunk
 olyan :math:`\eta_i\in(x_{i-1},x_i)` pontot, amelyre
 
 .. math::
 
-   \begin{aligned}
-   F(x_i)-F(x_{i-1})
-   &=F'(\eta_i)(x_i-x_{i-1})\\
-   &=f(\eta_i)\,|I_i|.
-   \end{aligned}
+   f(\eta_i)(x_i-x_{i-1})
+   =F'(\eta_i)(x_i-x_{i-1})
+   =F(x_i)-F(x_{i-1}).
 
-Definiáljuk az :math:`\eta` Riemann-felosztást az
+Jelölje :math:`S` az így kapott integrálközelítő összeget. Ekkor
 
 .. math::
 
-   \eta(I_i):=\eta_i
-   \qquad(i=1,\ldots,n)
+   S=\sum_{i=1}^{n}f(\eta_i)(x_i-x_{i-1})
+   =\sum_{i=1}^{n}\bigl(F(x_i)-F(x_{i-1})\bigr).
 
-előírással. Ekkor
-:math:`\operatorname{Dom}(\eta)=\Phi` és
-:math:`\eta\in\mathrm{RP}_{\delta}[a,b]`. Ehhez a
-speciálisan választott Riemann-felosztáshoz a közelítő
-összeg teleszkopikus:
+A teleszkopikus kiesés most valóban látható:
 
 .. math::
 
-   \begin{aligned}
-   \sigma^f\eta
-   &=\sum\limits_{I\in\operatorname{Dom}(\eta)}
-     f\bigl(\eta(I)\bigr)|I|\\
-   &=\sum_{i=1}^{n} f(\eta_i)|I_i|\\
-   &=\sum_{i=1}^{n}\bigl(F(x_i)-F(x_{i-1})\bigr)\\
-   &=F(x_n)-F(x_0)\\
-   &=F(b)-F(a)=v.
-   \end{aligned}
+   S=\bigl(F(x_1)-F(x_0)\bigr)
+   +\bigl(F(x_2)-F(x_1)\bigr)+\cdots
+   +\bigl(F(x_n)-F(x_{n-1})\bigr).
 
-Az integrálhatóság definícióját most erre a különleges
-:math:`\eta` Riemann-felosztásra alkalmazva
+Az egymás melletti közbülső tagok páronként kiesnek, ezért
 
 .. math::
 
-   |u-v|
-   =\left|u-\sigma^f\eta\right|
-   <\varepsilon.
+   S=F(x_n)-F(x_0)=F(b)-F(a)=v.
+
+Az integrálhatóság definícióját most erre a speciálisan
+megválasztott Riemann-felosztásra alkalmazva
+
+.. math::
+
+   |u-v|=|u-S|<\varepsilon.
 
 Mivel ez minden :math:`\varepsilon>0` esetén igaz,
 :math:`u=v`, vagyis
@@ -1010,5 +1004,5 @@ Mivel ez minden :math:`\varepsilon>0` esetén igaz,
 
    <figure class="l12-figure" data-l12-newton-leibniz>
      <svg viewBox="0 0 820 390" role="img" aria-label="A Lagrange-tétellel kiválasztott mintapontok és a teleszkopikus Newton–Leibniz-összeg"></svg>
-     <figcaption>Minden Iᵢ részintervallumon a Lagrange-tétel olyan η(Iᵢ) pontot ad, ahol az érintő meredeksége megegyezik az intervallum végpontjait összekötő húr meredekségével. Ezért a Riemann-összeg tagjai rendre F(xᵢ)−F(xᵢ₋₁), amelyek teleszkopikusan F(b)−F(a)-ra egyszerűsödnek.</figcaption>
+     <figcaption>Minden [xᵢ₋₁,xᵢ] részintervallumon a Lagrange-tétel olyan ηᵢ pontot ad, ahol az érintő meredeksége megegyezik a végpontokat összekötő húr meredekségével. Ezért a Riemann-összeg tagjai rendre F(xᵢ)−F(xᵢ₋₁), amelyek teleszkopikusan F(b)−F(a)-ra egyszerűsödnek.</figcaption>
    </figure>

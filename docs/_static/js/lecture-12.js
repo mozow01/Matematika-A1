@@ -439,18 +439,9 @@
         svg,
         px(eta),
         py(F(eta)) + (i % 2 ? 24 : -13),
-        "η(I" + subscripts[i + 1] + ")",
+        "η" + subscripts[i + 1],
         "middle",
         C.plum,
-        10
-      );
-      label(
-        svg,
-        (px(left) + px(right)) / 2,
-        box.bottom + 37,
-        "I" + subscripts[i + 1],
-        "middle",
-        C.muted,
         10
       );
     }
@@ -461,7 +452,7 @@
       svg,
       (box.left + box.right) / 2,
       374,
-      "f(η(Iᵢ))·|Iᵢ| = F(xᵢ) − F(xᵢ₋₁)",
+      "f(ηᵢ)·(xᵢ−xᵢ₋₁) = F(xᵢ)−F(xᵢ₋₁)",
       "middle",
       C.ink,
       12
