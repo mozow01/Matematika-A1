@@ -87,21 +87,7 @@ Ezért ezen az intervallumon
    f'(x)>f'(u)-\frac{f'(u)}2
         =\frac{f'(u)}2>0.
 
-Legyen :math:`J=(u-\delta,u+\delta)`. Ha :math:`x_1<x_2`
-a :math:`J` két pontja, akkor a Lagrange-féle
-középértéktétel szerint van olyan :math:`\xi\in(x_1,x_2)`,
-amelyre
-
-.. math::
-
-   f(x_2)-f(x_1)=f'(\xi)(x_2-x_1)>0.
-
-Tehát :math:`f|_J` szigorúan monoton növekvő, ezért
-egy-egyértelmű, vagyis invertálható a saját :math:`f(J)`
-képére. A deriválhatóságból következő folytonosság és a
-Bolzano–Darboux-tétel miatt :math:`f(J)` intervallum. Mivel
-:math:`u` a :math:`J` belső pontja és :math:`f|_J` szigorúan
-monoton, :math:`f(u)` az :math:`f(J)` belső pontja.
+azaz a monotonitás analitikus jellemzése miatt :math:`f|_J` szigorúan monoton növekvő, :math:`f(u)` az :math:`f(J)` belső pontja.
 
 Ha :math:`f'(u)<0`, ugyanez a gondolatmenet fordított
 egyenlőtlenségekkel azt adja, hogy :math:`f|_J` szigorúan
@@ -238,3 +224,674 @@ Ezért :math:`g` deriválható :math:`y_0`-ban, és
    =\frac1{f'(u)}.
 
 Ezzel az inverzfüggvény-tételt bebizonyítottuk.
+
+
+Alkalmazások
+------------
+
+Az :math:`\ln` deriváltja
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Az
+
+.. math::
+
+   \exp:\mathbb R\to(0,+\infty),
+   \qquad
+   x\longmapsto e^x
+
+függvény szigorúan monoton növekvő bijekció, inverze az
+
+.. math::
+
+   \ln:(0,+\infty)\to\mathbb R.
+
+Legyen :math:`y>0`, és válasszuk az :math:`u=\ln y` pontot.
+Ekkor
+
+.. math::
+
+   e^u=y,
+   \qquad
+   \exp'(u)=e^u=y\neq0.
+
+Az exponenciális függvény deriváltja folytonos, ezért az
+inverzfüggvény-tétel alkalmazható. Így
+
+.. math::
+
+   (\ln)'(y)
+   =\frac1{\exp'(\ln y)}
+   =\frac1{e^{\ln y}}
+   =\frac1y.
+
+Tehát
+
+.. math::
+
+   \boxed{(\ln x)'=\frac1x},
+   \qquad x>0.
+
+
+Az :math:`\arctan` deriváltja
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A tangens függvénynek az
+
+.. math::
+
+   I=\left(-\frac\pi2,\frac\pi2\right)
+
+intervallumra való megszorítása szigorúan monoton növekvő
+bijekció:
+
+.. math::
+
+   \tan:I\to\mathbb R.
+
+Ennek inverze az
+
+.. math::
+
+   \arctan:\mathbb R\to I.
+
+Legyen :math:`y\in\mathbb R`, és válasszuk az
+:math:`u=\arctan y` pontot. Ekkor
+
+.. math::
+
+   \tan u=y.
+
+A tangens deriváltja az :math:`I` intervallumon folytonos és
+sohasem nulla:
+
+.. math::
+
+   \tan'(u)
+   =\frac1{\cos^2u}
+   =1+\tan^2u
+   =1+y^2>0.
+
+Az inverzfüggvény-tételből ezért
+
+.. math::
+
+   (\arctan)'(y)
+   =\frac1{\tan'(\arctan y)}
+   =\frac1{1+\tan^2(\arctan y)}
+   =\frac1{1+y^2}.
+
+Tehát
+
+.. math::
+
+   \boxed{(\arctan x)'=\frac1{1+x^2}},
+   \qquad x\in\mathbb R.
+
+
+Adósság: az exponenciális függvény deriválhatósága
+--------------------------------------------------
+
+Az :ref:`5. előadásban
+<eloadas-05-valos-szamok-es-fuggvenyhatarertek>` megismertük
+az exponenciális függvényre vonatkozó nevezetes határértéket:
+
+.. math::
+
+   \lim_{h\to0}\frac{e^h-1}{h}=1.
+
+Ennek segítségével a különbségi hányados definíciójából
+közvetlenül igazolható az exponenciális függvény
+deriválhatósága. Legyen :math:`x\in\mathbb R` rögzített.
+Ekkor
+
+.. math::
+
+   \begin{aligned}
+   \exp'(x)
+   &=\lim_{h\to0}\frac{e^{x+h}-e^x}{h}\\
+   &=\lim_{h\to0}\frac{e^x e^h-e^x}{h}\\
+   &=e^x\lim_{h\to0}\frac{e^h-1}{h}\\
+   &=e^x.
+   \end{aligned}
+
+Tehát az exponenciális függvény minden valós pontban
+deriválható, és
+
+.. math::
+
+   \boxed{(e^x)'=e^x}.
+
+Mivel az exponenciális függvény folytonos, ebből az is
+következik, hogy a deriváltja folytonos és sehol sem nulla.
+Ezzel az :math:`\ln` deriváltjának levezetésénél használt
+inverzfüggvény-tétel minden feltételét is igazoltuk.
+
+
+Riemann-integrál
+----------------
+
+Az egyváltozós analízis két történeti alapproblémája az
+érintőprobléma, amely a differenciálszámításhoz vezet, és a
+**kvadratúraprobléma**, vagyis a görbe alatti terület
+meghatározása. A Riemann-integrál ezt a területet egyre
+finomabb téglalap-összegekkel ragadja meg.
+
+Felosztás és Riemann-felosztás
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Definíció — felosztás
+
+   Az :math:`[a,b]` intervallum egy **felosztása** olyan véges
+   intervallumhalmaz, amely felírható
+
+   .. math::
+
+      \Phi
+      =\{I_i=[x_{i-1},x_i]\mid i=1,\ldots,n\},
+
+   ahol
+
+   .. math::
+
+      a=x_0<x_1<\cdots<x_n=b.
+
+   Tehát a felosztás intervallumai együtt kiadják
+   :math:`[a,b]`-t, és két különböző részintervallum belseje
+   nem metszi egymást. Az :math:`[a,b]` összes felosztásának
+   halmaza
+
+   .. math::
+
+      \mathrm P[a,b]
+      :=\{\Phi\mid \Phi\text{ az }[a,b]\text{ felosztása}\}.
+
+.. admonition:: Definíció — Riemann-felosztás
+
+   Legyen :math:`\Phi\in\mathrm P[a,b]`. A :math:`\Phi`
+   felosztáshoz tartozó **Riemann-felosztás** olyan
+   :math:`\eta` kiválasztófüggvény, amelyre
+
+   .. math::
+
+      \eta:\Phi\to[a,b],
+      \qquad
+      \eta(I)\in I
+      \quad\bigl(I\in\Phi\bigr).
+
+   Mivel :math:`\operatorname{Dom}(\eta)=\Phi`, az
+   :math:`\eta` függvény egyszerre őrzi a felosztást és az
+   egyes részintervallumokban kiválasztott mintapontokat.
+
+Az :math:`[a,b]` összes Riemann-felosztásának halmaza
+
+.. math::
+
+   \mathrm{RP}[a,b]
+   :=
+   \left\{
+      \eta\ \middle|\
+      \operatorname{Dom}(\eta)\in\mathrm P[a,b],
+      \quad
+      \forall I\in\operatorname{Dom}(\eta):
+      \eta(I)\in I
+   \right\}.
+
+Egy Riemann-felosztás finomsága a benne szereplő
+leghosszabb részintervallum hossza:
+
+.. math::
+
+   |\eta|
+   :=\max_{I\in\operatorname{Dom}(\eta)}|I|,
+
+ahol :math:`|I|` az :math:`I` intervallum hossza. A
+:math:`\delta>0` finomságú, azaz :math:`\delta`-nál
+finomabb Riemann-felosztások halmaza
+
+.. math::
+
+   \mathrm{RP}_{\delta}[a,b]
+   :=
+   \left\{
+      \eta\in\mathrm{RP}[a,b]\ \middle|\ |\eta|<\delta
+   \right\}.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-riemann>
+     <svg viewBox="0 0 820 360" role="img" aria-label="Riemann-felosztás mintapontokkal és közelítő téglalapokkal"></svg>
+     <div class="l12-controls">
+       <label for="l12-riemann-n">Részintervallumok száma:
+         <output data-l12-riemann-n-value>8</output>
+       </label>
+       <input id="l12-riemann-n" type="range" min="3" max="24" step="1" value="8" data-l12-riemann-n>
+       <span data-l12-riemann-readout></span>
+     </div>
+     <figcaption>A Φ felosztás minden I részintervallumában η(I) a kiválasztott mintapont. A hozzá tartozó téglalap szélessége |I|, magassága f(η(I)).</figcaption>
+   </figure>
+
+Riemann-közelítő összeg
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Az :math:`f:[a,b]\to\mathbb R` függvénynek az
+:math:`\eta\in\mathrm{RP}[a,b]` Riemann-felosztáshoz
+tartozó **Riemann-közelítő összege**
+
+.. math::
+
+   \sigma^f\eta
+   :=
+   \sum\limits_{I\in\operatorname{Dom}(\eta)}
+   f\bigl(\eta(I)\bigr)\cdot |I|.
+
+Itt :math:`I\in\operatorname{Dom}(\eta)=\Phi` a felosztás
+egyik részintervalluma, :math:`|I|` pedig ennek az
+intervallumnak a hossza. Minden összeadandó egy előjeles
+téglalapterület: a szélessége :math:`|I|`, a magassága pedig
+:math:`f(\eta(I))`.
+
+.. admonition:: Definíció — Riemann-integrálhatóság
+
+   Az :math:`f:[a,b]\to\mathbb R` függvény
+   **Riemann-integrálható**, és Riemann-integrálja az
+   :math:`A\in\mathbb R` szám, ha
+
+   .. math::
+
+      \forall\varepsilon>0\ \exists\delta>0\
+      \forall\eta\in\mathrm{RP}_{\delta}[a,b]:
+      \qquad
+      \left|\sigma^f\eta-A\right|<\varepsilon.
+
+Ha az integrál létezik, akkor egyértelmű. Jelölése
+
+.. math::
+
+   A=\int_a^b f
+    =\int_a^b f(x)\,\mathrm dx.
+
+Az :math:`[a,b]` intervallumon Riemann-integrálható
+függvények halmazát :math:`\mathcal R[a,b]` jelöli. Az
+integrál geometriailag az :math:`x` tengely fölötti és
+alatti részek **előjeles területét** adja.
+
+Ha :math:`f\in\mathcal R[a,b]`, akkor minden
+részintervallumon is integrálható. Így értelmezhető az
+:math:`a` pontban eltűnő **integrálfüggvény**:
+
+.. math::
+
+   F_a:[a,b]\to\mathbb R,
+   \qquad
+   F_a(x)=\int_a^x f(t)\,\mathrm dt.
+
+A definíció szerinti példákat itt nem tárgyaljuk.
+
+
+A határozott integrál néhány tulajdonsága
+-----------------------------------------
+
+A következőkben :math:`f` és :math:`g` minden szereplő
+intervallumon Riemann-integrálható, és :math:`a<b`.
+
+#. **Intervallum szerinti additivitás.** Ha
+   :math:`a<b<c`, akkor
+
+   .. math::
+
+      \int_a^b f+\int_b^c f=\int_a^c f.
+
+#. **Integrandus szerinti additivitás.**
+
+   .. math::
+
+      \int_a^b(f+g)
+      =\int_a^b f+\int_a^b g.
+
+#. **Integrandus szerinti monotonitás.** Ha
+   :math:`f(x)\leq g(x)` minden :math:`x\in[a,b]` esetén,
+   akkor
+
+   .. math::
+
+      \int_a^b f\leq\int_a^b g.
+
+#. **Homogenitás.** Minden :math:`c\in\mathbb R` számra
+
+   .. math::
+
+      \int_a^b cf=c\int_a^b f.
+
+#. **Abszolút becslés.**
+
+   .. math::
+
+      \left|\int_a^b f\right|
+      \leq\int_a^b|f|.
+
+#. **Triviális alsó és felső becslés.**
+
+   .. math::
+
+      (\inf_{[a,b]}f)(b-a)
+      \leq\int_a^b f
+      \leq(\sup_{[a,b]}f)(b-a).
+
+#. **Eltolásinvariancia.** Minden :math:`c\in\mathbb R`
+   esetén
+
+   .. math::
+
+      \int_{a+c}^{b+c}f(x-c)\,\mathrm dx
+      =\int_a^b f(x)\,\mathrm dx.
+
+Az additivitás és homogenitás együtt azt mondja, hogy az
+integrál az integrandus lineáris függvénye.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-integral-properties>
+     <svg viewBox="0 0 820 360" role="img" aria-label="Az intervallum szerinti additivitás és az integrandus szerinti monotonitás szemléltetése"></svg>
+     <figcaption>Balra ugyanaz a terület két szomszédos intervallumra bomlik. Jobbra az f≤g pontonkénti egyenlőtlenség az integrálokra is öröklődik.</figcaption>
+   </figure>
+
+
+Az integrálfüggvény néhány tulajdonsága
+---------------------------------------
+
+Egy lépcsős függvény integrálfüggvénye
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Tekintsük az
+
+.. math::
+
+   f(x)=
+   \begin{cases}
+      1,&0\leq x<1,\\
+      2,&1\leq x\leq2
+   \end{cases}
+
+függvényt. A :math:`0`-ban eltűnő integrálfüggvénye
+
+.. math::
+
+   F(x)=\int_0^x f(t)\,\mathrm dt
+   =
+   \begin{cases}
+      x,&0\leq x<1,\\
+      1+2(x-1)=2x-1,&1\leq x\leq2.
+   \end{cases}
+
+Az :math:`F` függvény folytonos, grafikonja törött vonal.
+A töréspont kivételével deriválható, és
+
+.. math::
+
+   F'(x)=f(x)
+   \qquad
+   \bigl(x\in(0,1)\cup(1,2)\bigr).
+
+Az intervallum két végpontjában ugyanez a megfelelő egyoldali
+deriváltra igaz.
+Az :math:`x=1` pontban :math:`f` ugrik, és :math:`F`
+nem deriválható.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-step-integral>
+     <svg viewBox="0 0 820 350" role="img" aria-label="Lépcsős függvény és folytonos töröttvonal alakú integrálfüggvénye"></svg>
+     <figcaption>Az integrálás felhalmozza a területet: az integrálfüggvény meredeksége 1, majd 2. Az integrandus ugrásánál a törött vonalnak sarokpontja van.</figcaption>
+   </figure>
+
+
+A kalkulus fundamentális tétele I. (Barrow-tétel)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Tétel — az analízis első alaptétele (Barrow-tétel)
+
+   Legyen :math:`f\in\mathcal R[a,b]`, és
+
+   .. math::
+
+      F(x)=\int_a^x f(t)\,\mathrm dt.
+
+   Ha :math:`f` folytonos az :math:`x_0\in(a,b)` pontban,
+   akkor :math:`F` deriválható :math:`x_0`-ban, és
+
+   .. math::
+
+      F'(x_0)=f(x_0).
+
+   A végpontokban ugyanez a megfelelő egyoldali deriváltra
+   igaz.
+
+**Bizonyítás.** Valójában az egyszerű deriválhatóságnál
+erősebb állítást, :math:`F` **szigorú deriválhatóságát**
+igazoljuk az :math:`x_0` pontban. Ez azt jelenti, hogy
+
+.. math::
+
+   \begin{aligned}
+   \forall\varepsilon>0\ \exists\delta>0\
+   \forall x_1,x_2\in[a,b]:\quad&
+   |x_1-x_0|<\delta,\quad |x_2-x_0|<\delta,\quad x_1\ne x_2\\
+   &\Longrightarrow\
+   \left|
+      \frac{F(x_2)-F(x_1)}{x_2-x_1}-f(x_0)
+   \right|<\varepsilon.
+   \end{aligned}
+
+Legyen :math:`\varepsilon>0`. Az :math:`f` függvény
+:math:`x_0`-beli folytonossága miatt választható olyan
+:math:`\delta>0`, hogy
+
+.. math::
+
+   |t-x_0|<\delta
+   \quad\Longrightarrow\quad
+   |f(t)-f(x_0)|<\frac{\varepsilon}{2}.
+
+Vegyünk két különböző
+:math:`x_1,x_2\in(x_0-\delta,x_0+\delta)\cap[a,b]` pontot.
+A két pont szerepének felcserélésével feltehető, hogy
+:math:`x_1<x_2`. Jelölje
+
+.. math::
+
+   m_{12}:=\inf_{t\in[x_1,x_2]}f(t),
+   \qquad
+   M_{12}:=\sup_{t\in[x_1,x_2]}f(t).
+
+Mivel az :math:`[x_1,x_2]` intervallum minden pontja az
+:math:`x_0` körüli választott környezetben van,
+
+.. math::
+
+   f(x_0)-\varepsilon
+   <m_{12}\leq M_{12}
+   <f(x_0)+\varepsilon,
+
+sőt a két szélső eltérése :math:`f(x_0)`-tól legfeljebb
+:math:`\varepsilon/2`. Az integrál alsó és felső becslése
+ezért
+
+.. math::
+
+   \begin{aligned}
+   m_{12}(x_2-x_1)
+   &\leq \int_{x_1}^{x_2}f(t)\,\mathrm dt\\
+   &=\int_a^{x_2}f(t)\,\mathrm dt
+     -\int_a^{x_1}f(t)\,\mathrm dt\\
+   &=F(x_2)-F(x_1)\\
+   &\leq M_{12}(x_2-x_1).
+   \end{aligned}
+
+Mivel :math:`x_2-x_1>0`, oszthatunk vele. Így
+
+.. math::
+
+   m_{12}
+   \leq
+   \frac{\displaystyle\int_a^{x_2}f(t)\,\mathrm dt
+         -\displaystyle\int_a^{x_1}f(t)\,\mathrm dt}
+        {x_2-x_1}
+   \leq M_{12},
+
+tehát
+
+.. math::
+
+   \left|
+      \frac{F(x_2)-F(x_1)}{x_2-x_1}-f(x_0)
+   \right|
+   \leq\frac{\varepsilon}{2}
+   <\varepsilon.
+
+Ez éppen :math:`F` szigorú deriválhatósága
+:math:`x_0`-ban.
+
+A :math:`f(x_1)`-gyel felírt, még közvetlenebb becslés is
+adódik. Ugyanis
+
+.. math::
+
+   \begin{aligned}
+   \left|
+      \frac{\displaystyle\int_a^{x_2}f
+            -\displaystyle\int_a^{x_1}f}
+           {x_2-x_1}
+      -f(x_1)
+   \right|
+   &\leq
+   \left|
+      \frac{F(x_2)-F(x_1)}{x_2-x_1}-f(x_0)
+   \right|
+   +|f(x_0)-f(x_1)|\\
+   &<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
+   =\varepsilon.
+   \end{aligned}
+
+Végül az :math:`x_1=x_0` és :math:`x_2=x`
+helyettesítéssel
+
+.. math::
+
+   \lim_{x\to x_0}
+   \frac{F(x)-F(x_0)}{x-x_0}
+   =f(x_0),
+
+vagyis :math:`F'(x_0)=f(x_0)`.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-ftc>
+     <svg viewBox="0 0 820 380" role="img" aria-label="Az integrálfüggvény szigorú deriválhatóságának kétpontos szemléltetése"></svg>
+     <div class="l12-controls">
+       <label for="l12-ftc-h">Az [x₁,x₂] intervallum hossza:
+         <output data-l12-ftc-h-value>1,20</output>
+       </label>
+       <input id="l12-ftc-h" type="range" min="0.08" max="1.8" step="0.02" value="1.2" data-l12-ftc-h>
+       <span data-l12-ftc-readout></span>
+     </div>
+     <figcaption>Amint x₁ és x₂ egyszerre tart x₀-hoz, az [x₁,x₂] intervallumon vett átlagmagasság f(x₀)-hoz tart. Ez a szigorú deriválhatóság geometriai tartalma.</figcaption>
+   </figure>
+
+
+Az integrálfüggvény Lipschitz-tulajdonsága
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A Riemann-integrálható függvény korlátos. Legyen
+
+.. math::
+
+   M=\sup_{t\in[a,b]}|f(t)|.
+
+Ha :math:`x,y\in[a,b]`, akkor az intervallum szerinti
+additivitás és az abszolút becslés miatt
+
+.. math::
+
+   \begin{aligned}
+   |F(y)-F(x)|
+   &=\left|\int_x^y f(t)\,\mathrm dt\right|\\
+   &\leq\int_{\min\{x,y\}}^{\max\{x,y\}}|f(t)|\,\mathrm dt\\
+   &\leq M|y-x|.
+   \end{aligned}
+
+Tehát az integrálfüggvény :math:`M`-Lipschitz-folytonos.
+Különösen folytonos, még akkor is, ha az integrandusnak vannak
+szakadásai.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-integral-lipschitz>
+     <svg viewBox="0 0 820 350" role="img" aria-label="Az integrálfüggvény grafikonja Lipschitz-kúpba zárva"></svg>
+     <figcaption>Ha |f|≤M, akkor az integrálfüggvény minden szelőjének meredeksége legfeljebb M abszolút értékben.</figcaption>
+   </figure>
+
+
+Alkalmazások az integrálfüggvény deriválására
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ha :math:`f` folytonos, akkor az első alaptétel szerint
+
+.. math::
+
+   \left(\int_0^x f(t)\,\mathrm dt\right)'=f(x).
+
+Ha a felső határ maga is függvény, akkor a láncszabályt is
+alkalmazzuk. Például
+
+.. math::
+
+   \begin{aligned}
+   \frac{\mathrm d}{\mathrm dx}
+   \int_0^{\sin x}\sqrt{1+t^3}\,\mathrm dt
+   &=\sqrt{1+\sin^3x}\,(\sin x)'\\
+   &=\sqrt{1+\sin^3x}\cos x.
+   \end{aligned}
+
+Végül tekintsük a folytonosan kiegészített szinuszkardinális
+függvényt és integrálfüggvényét:
+
+.. math::
+
+   s(t)=
+   \begin{cases}
+      \dfrac{\sin t}{t},&t\neq0,\\[4pt]
+      1,&t=0,
+   \end{cases}
+   \qquad
+   \operatorname{Si}(x)=\int_0^x s(t)\,\mathrm dt.
+
+Az első alaptétel szerint
+
+.. math::
+
+   \operatorname{Si}'(x)=s(x).
+
+Ezért :math:`\operatorname{Si}` növekszik ott, ahol
+:math:`\sin x/x>0`, és csökken ott, ahol
+:math:`\sin x/x<0`. A pozitív félegyenesen tehát felváltva
+növekszik a
+
+.. math::
+
+   (2k\pi,(2k+1)\pi)
+
+intervallumokon, és csökken a
+
+.. math::
+
+   ((2k+1)\pi,(2k+2)\pi)
+
+intervallumokon, ahol :math:`k=0,1,2,\ldots`.
+
+.. raw:: html
+
+   <figure class="l12-figure" data-l12-sine-integral>
+     <svg viewBox="0 0 820 390" role="img" aria-label="A szinuszkardinális függvény és a szinuszintegrál növekedési szakaszai"></svg>
+     <figcaption>Az integrálfüggvény ott nő, ahol az integrandus pozitív, és ott csökken, ahol negatív. A szélsőértékhelyek a π pozitív egész többszöröseinél jelennek meg.</figcaption>
+   </figure>
